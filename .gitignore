@@ -1,0 +1,18 @@
+# Ignore file for Visual Studio 
+# use glob syntax
+# syntax: glob
+
+tmp/
+
+# Ignore Visual Studio files
+*.user
+[Bb]in
+[Dd]ebug/
+obj/
+[Rr]elease/
+_ReSharper*/
+[Bb]uild[Ll]og.*
+*.[Pp]ublish.xml
+[Oo]ut/*
+tmp/*
+**/.vs/**
