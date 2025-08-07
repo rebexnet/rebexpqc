@@ -3,14 +3,33 @@
     <TargetFrameworks>net35;net40;netstandard2.0;net6.0;net8.0</TargetFrameworks>
     <RootNamespace>Rebex.Security.Cryptography</RootNamespace>
     <GenerateDocumentationFile>true</GenerateDocumentationFile>
+    <SignAssembly Condition="'$(AssemblyOriginatorKeyFile)' != ''">true</SignAssembly>
     <Copyright>See LICENSE.md</Copyright>
     <CheckNotRecommendedTargetFramework>false</CheckNotRecommendedTargetFramework>
     <NoWarn>CS1591</NoWarn>
+    <PackageId>Rebex.PQC.ML</PackageId>
+    <Description>Managed implementation of ML-KEM key exchange and ML-DSA signature algorithms with a simple API.</Description>
+    <Authors>Legion of the Bouncy Castle Inc. and REBEX ČR s.r.o.</Authors>
+    <PackageLicenseExpression>MIT</PackageLicenseExpression>
+    <Copyright>Copyright © Legion of the Bouncy Castle Inc. 2000-2025; Portions © REBEX ČR s.r.o. 2025</Copyright>
+    <PackageRequireLicenseAcceptance>true</PackageRequireLicenseAcceptance>
+    <PackageProjectUrl>https://www.rebex.net/kb/simple-elliptic-curve-libraries/</PackageProjectUrl>
+    <PackageReadmeFile>README.md</PackageReadmeFile>
+    <RepositoryType>git</RepositoryType>
+    <RepositoryUrl>https://github.com/rebexnet/elliptic</RepositoryUrl>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)' == 'Release'">
+    <DebugType>none</DebugType>
+    <DebugSymbols>false</DebugSymbols>
   </PropertyGroup>
   <ItemGroup>
     <AssemblyAttribute Include="CLSCompliantAttribute">
       <_Parameter1>true</_Parameter1>
     </AssemblyAttribute>
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="LICENSE.md" Pack="true" PackagePath="$(PackageLicenseFile)" />
+    <None Include="README.md" Pack="true" PackagePath="$(PackageReadmeFile)" />
   </ItemGroup>
   <ItemGroup>
     <Compile Include="..\..\external\bc-csharp\crypto\src\crypto\AsymmetricCipherKeyPair.cs" Link="Shared\AsymmetricCipherKeyPair.cs" />

@@ -1,0 +1,4 @@
+<project>
+    <property name="bc-csharp.commit" value="84cbfd61a799c7289d3176c0f93eaea5ebfb2c0c" />
+    <rebex-build target="pqc" package="AppBuild" version="1.0.115" />
+</project>
