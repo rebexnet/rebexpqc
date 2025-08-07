@@ -13,14 +13,16 @@
     </AssemblyAttribute>
   </ItemGroup>
   <ItemGroup>
-    <Compile Include="..\..\external\bc-csharp\crypto\src\crypto\AsymmetricCipherKeyPair.cs" Link="MLKem\AsymmetricCipherKeyPair.cs" />
-    <Compile Include="..\..\external\bc-csharp\crypto\src\crypto\AsymmetricKeyParameter.cs" Link="MLKem\AsymmetricKeyParameter.cs" />
-    <Compile Include="..\..\external\bc-csharp\crypto\src\crypto\Check.cs" Link="MLKem\Check.cs" />
-    <Compile Include="..\..\external\bc-csharp\crypto\src\crypto\CryptoServicesRegistrar.cs" Link="MLKem\CryptoServicesRegistrar.cs" />
-    <Compile Include="..\..\external\bc-csharp\crypto\src\crypto\digests\KeccakDigest.cs" Link="MLKem\KeccakDigest.cs" />
-    <Compile Include="..\..\external\bc-csharp\crypto\src\crypto\digests\SHA3Digest.cs" Link="MLKem\SHA3Digest.cs" />
-    <Compile Include="..\..\external\bc-csharp\crypto\src\crypto\digests\ShakeDigest.cs" Link="MLKem\ShakeDigest.cs" />
+    <Compile Include="..\..\external\bc-csharp\crypto\src\crypto\AsymmetricCipherKeyPair.cs" Link="Shared\AsymmetricCipherKeyPair.cs" />
+    <Compile Include="..\..\external\bc-csharp\crypto\src\crypto\AsymmetricKeyParameter.cs" Link="Shared\AsymmetricKeyParameter.cs" />
+    <Compile Include="..\..\external\bc-csharp\crypto\src\crypto\Check.cs" Link="Shared\Check.cs" />
+    <Compile Include="..\..\external\bc-csharp\crypto\src\crypto\CryptoServicesRegistrar.cs" Link="Shared\CryptoServicesRegistrar.cs" />
+    <Compile Include="..\..\external\bc-csharp\crypto\src\crypto\digests\KeccakDigest.cs" Link="Shared\KeccakDigest.cs" />
+    <Compile Include="..\..\external\bc-csharp\crypto\src\crypto\digests\SHA3Digest.cs" Link="Shared\SHA3Digest.cs" />
+    <Compile Include="..\..\external\bc-csharp\crypto\src\crypto\digests\ShakeDigest.cs" Link="Shared\ShakeDigest.cs" />
+    <Compile Include="..\..\external\bc-csharp\crypto\src\crypto\generators\MLDsaKeyPairGenerator.cs" Link="MLDsaKeyPairGenerator.cs" />
     <Compile Include="..\..\external\bc-csharp\crypto\src\crypto\generators\MLKemKeyPairGenerator.cs" Link="MLKem\MLKemKeyPairGenerator.cs" />
+    <Compile Include="..\..\external\bc-csharp\crypto\src\crypto\IBlockCipher.cs" Link="MLDsa\IBlockCipher.cs" />
     <Compile Include="..\..\external\bc-csharp\crypto\src\crypto\kems\MLKemDecapsulator.cs" Link="MLKem\MLKemDecapsulator.cs" />
     <Compile Include="..\..\external\bc-csharp\crypto\src\crypto\kems\MLKemEncapsulator.cs" Link="MLKem\MLKemEncapsulator.cs" />
     <Compile Include="..\..\external\bc-csharp\crypto\src\crypto\kems\mlkem\Cbd.cs" Link="MLKem\Cbd.cs" />
@@ -31,26 +33,45 @@
     <Compile Include="..\..\external\bc-csharp\crypto\src\crypto\kems\mlkem\PolyVec.cs" Link="MLKem\PolyVec.cs" />
     <Compile Include="..\..\external\bc-csharp\crypto\src\crypto\kems\mlkem\Reduce.cs" Link="MLKem\Reduce.cs" />
     <Compile Include="..\..\external\bc-csharp\crypto\src\crypto\kems\mlkem\Symmetric.cs" Link="MLKem\Symmetric.cs" />
-    <Compile Include="..\..\external\bc-csharp\crypto\src\crypto\KeyGenerationParameters.cs" Link="MLKem\KeyGenerationParameters.cs" />
+    <Compile Include="..\..\external\bc-csharp\crypto\src\crypto\KeyGenerationParameters.cs" Link="Shared\KeyGenerationParameters.cs" />
+    <Compile Include="..\..\external\bc-csharp\crypto\src\crypto\modes\IBlockCipherMode.cs" Link="Shared\IBlockCipherMode.cs" />
+    <Compile Include="..\..\external\bc-csharp\crypto\src\crypto\modes\SicBlockCipher.cs" Link="Shared\SicBlockCipher.cs" />
+    <Compile Include="..\..\external\bc-csharp\crypto\src\crypto\parameters\KeyParameter.cs" Link="Shared\KeyParameter.cs" />
+    <Compile Include="..\..\external\bc-csharp\crypto\src\crypto\parameters\MLDsaKeyGenerationParameters.cs" Link="MLDsa\MLDsaKeyGenerationParameters.cs" />
+    <Compile Include="..\..\external\bc-csharp\crypto\src\crypto\parameters\MLDsaKeyParameters.cs" Link="MLDsa\MLDsaKeyParameters.cs" />
+    <Compile Include="..\..\external\bc-csharp\crypto\src\crypto\parameters\MLDsaParameters.cs" Link="MLDsa\MLDsaParameters.cs" />
+    <Compile Include="..\..\external\bc-csharp\crypto\src\crypto\parameters\MLDsaParameterSet.cs" Link="MLDsa\MLDsaParameterSet.cs" />
+    <Compile Include="..\..\external\bc-csharp\crypto\src\crypto\parameters\MLDsaPrivateKeyParameters.cs" Link="MLDsa\MLDsaPrivateKeyParameters.cs" />
+    <Compile Include="..\..\external\bc-csharp\crypto\src\crypto\parameters\MLDsaPublicKeyParameters.cs" Link="MLDsa\MLDsaPublicKeyParameters.cs" />
     <Compile Include="..\..\external\bc-csharp\crypto\src\crypto\parameters\MLKemKeyGenerationParameters.cs" Link="MLKem\MLKemKeyGenerationParameters.cs" />
     <Compile Include="..\..\external\bc-csharp\crypto\src\crypto\parameters\MLKemKeyParameters.cs" Link="MLKem\MLKemKeyParameters.cs" />
     <Compile Include="..\..\external\bc-csharp\crypto\src\crypto\parameters\MLKemParameters.cs" Link="MLKem\MLKemParameters.cs" />
     <Compile Include="..\..\external\bc-csharp\crypto\src\crypto\parameters\MLKemParameterSet.cs" Link="MLKem\MLKemParameterSet.cs" />
     <Compile Include="..\..\external\bc-csharp\crypto\src\crypto\parameters\MLKemPrivateKeyParameters.cs" Link="MLKem\MLKemPrivateKeyParameters.cs" />
     <Compile Include="..\..\external\bc-csharp\crypto\src\crypto\parameters\MLKemPublicKeyParameters.cs" Link="MLKem\MLKemPublicKeyParameters.cs" />
-    <Compile Include="..\..\external\bc-csharp\crypto\src\crypto\parameters\ParametersWithRandom.cs" Link="MLKem\ParametersWithRandom.cs" />
-    <Compile Include="..\..\external\bc-csharp\crypto\src\crypto\util\Pack.cs" Link="MLKem\Pack.cs" />
-    <Compile Include="..\..\external\bc-csharp\crypto\src\math\raw\Bits.cs" Link="MLKem\Bits.cs" />
-    <Compile Include="..\..\external\bc-csharp\crypto\src\math\raw\Nat.cs" Link="MLKem\Nat.cs" />
-    <Compile Include="..\..\external\bc-csharp\crypto\src\math\raw\Nat256.cs" Link="MLKem\Nat256.cs" />
-    <Compile Include="..\..\external\bc-csharp\crypto\src\math\raw\Nat512.cs" Link="MLKem\Nat512.cs" />
-    <Compile Include="..\..\external\bc-csharp\crypto\src\runtime\intrinsics\x86\Avx2.cs" Link="MLKem\Avx2.cs" />
-    <Compile Include="..\..\external\bc-csharp\crypto\src\runtime\intrinsics\x86\Sse2.cs" Link="MLKem\Sse2.cs" />
-    <Compile Include="..\..\external\bc-csharp\crypto\src\runtime\intrinsics\Vector.cs" Link="MLKem\Vector.cs" />
-    <Compile Include="..\..\external\bc-csharp\crypto\src\util\Arrays.cs" Link="MLKem\Arrays.cs" />
-    <Compile Include="..\..\external\bc-csharp\crypto\src\util\Integers.cs" Link="MLKem\Integers.cs" />
-    <Compile Include="..\..\external\bc-csharp\crypto\src\util\Longs.cs" Link="MLKem\Longs.cs" />
-    <Compile Include="..\..\external\bc-csharp\crypto\src\util\Objects.cs" Link="MLKem\Objects.cs" />
-    <Compile Include="..\..\external\bc-csharp\crypto\src\util\Spans.cs" Link="MLKem\Spans.cs" />
+    <Compile Include="..\..\external\bc-csharp\crypto\src\crypto\parameters\ParametersWithRandom.cs" Link="Shared\ParametersWithRandom.cs" />
+    <Compile Include="..\..\external\bc-csharp\crypto\src\crypto\signers\MLDsaSigner.cs" Link="MLDsa\MLDsaSigner.cs" />
+    <Compile Include="..\..\external\bc-csharp\crypto\src\crypto\util\Pack.cs" Link="Shared\Pack.cs" />
+    <Compile Include="..\..\external\bc-csharp\crypto\src\math\raw\Bits.cs" Link="Shared\Bits.cs" />
+    <Compile Include="..\..\external\bc-csharp\crypto\src\math\raw\Nat.cs" Link="Shared\Nat.cs" />
+    <Compile Include="..\..\external\bc-csharp\crypto\src\math\raw\Nat256.cs" Link="Shared\Nat256.cs" />
+    <Compile Include="..\..\external\bc-csharp\crypto\src\math\raw\Nat512.cs" Link="Shared\Nat512.cs" />
+    <Compile Include="..\..\external\bc-csharp\crypto\src\pqc\crypto\crystals\dilithium\DilithiumEngine.cs" Link="MLDsa\DilithiumEngine.cs" />
+    <Compile Include="..\..\external\bc-csharp\crypto\src\pqc\crypto\crystals\dilithium\Ntt.cs" Link="MLDsa\Ntt.cs" />
+    <Compile Include="..\..\external\bc-csharp\crypto\src\pqc\crypto\crystals\dilithium\Packing.cs" Link="MLDsa\Packing.cs" />
+    <Compile Include="..\..\external\bc-csharp\crypto\src\pqc\crypto\crystals\dilithium\Poly.cs" Link="MLDsa\Poly.cs" />
+    <Compile Include="..\..\external\bc-csharp\crypto\src\pqc\crypto\crystals\dilithium\PolyVec.cs" Link="MLDsa\PolyVec.cs" />
+    <Compile Include="..\..\external\bc-csharp\crypto\src\pqc\crypto\crystals\dilithium\PolyVecMatrix.cs" Link="MLDsa\PolyVecMatrix.cs" />
+    <Compile Include="..\..\external\bc-csharp\crypto\src\pqc\crypto\crystals\dilithium\Reduce.cs" Link="MLDsa\Reduce.cs" />
+    <Compile Include="..\..\external\bc-csharp\crypto\src\pqc\crypto\crystals\dilithium\Rounding.cs" Link="MLDsa\Rounding.cs" />
+    <Compile Include="..\..\external\bc-csharp\crypto\src\pqc\crypto\crystals\dilithium\Symmetric.cs" Link="MLDsa\Symmetric.cs" />
+    <Compile Include="..\..\external\bc-csharp\crypto\src\runtime\intrinsics\x86\Avx2.cs" Link="Shared\Avx2.cs" />
+    <Compile Include="..\..\external\bc-csharp\crypto\src\runtime\intrinsics\x86\Sse2.cs" Link="Shared\Sse2.cs" />
+    <Compile Include="..\..\external\bc-csharp\crypto\src\runtime\intrinsics\Vector.cs" Link="Shared\Vector.cs" />
+    <Compile Include="..\..\external\bc-csharp\crypto\src\util\Arrays.cs" Link="Shared\Arrays.cs" />
+    <Compile Include="..\..\external\bc-csharp\crypto\src\util\Integers.cs" Link="Shared\Integers.cs" />
+    <Compile Include="..\..\external\bc-csharp\crypto\src\util\Longs.cs" Link="Shared\Longs.cs" />
+    <Compile Include="..\..\external\bc-csharp\crypto\src\util\Objects.cs" Link="Shared\Objects.cs" />
+    <Compile Include="..\..\external\bc-csharp\crypto\src\util\Spans.cs" Link="Shared\Spans.cs" />
   </ItemGroup>
 </Project>

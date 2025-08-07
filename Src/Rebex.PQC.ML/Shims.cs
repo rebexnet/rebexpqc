@@ -51,6 +51,14 @@ namespace Org.BouncyCastle.Crypto
         {
         }
     }
+
+    internal static class AesUtilities
+    {
+        public static IBlockCipher CreateEngine()
+        {
+            throw new NotImplementedException();
+        }
+    }
 }
 
 namespace Org.BouncyCastle.Crypto.Parameters
@@ -109,6 +117,14 @@ namespace Org.BouncyCastle.Crypto.Signers
 {
     public interface ISigner
     {
+    }
+
+    internal static class Array
+    {
+        internal static T[] Empty<T>()
+        {
+            return new T[0];
+        }
     }
 }
 
@@ -321,8 +337,7 @@ namespace System.Threading
     {
         internal static TValue Read<TValue>(ref TValue value) where TValue : class
         {
-            throw new NotImplementedException();
-            //return Interlocked.Read(ref value);
+            return value;
         }
     }
 }
