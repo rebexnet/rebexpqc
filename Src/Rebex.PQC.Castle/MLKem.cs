@@ -103,8 +103,7 @@ namespace Rebex.Security.Cryptography
 
         public static object Create(string algorithmName)
         {
-            MLKemParameters parameters;
-            if (!MLKemParameters.ByName.TryGetValue(algorithmName, out parameters))
+            if (!MLKemParameters.ByName.TryGetValue(algorithmName, out MLKemParameters parameters))
             {
                 var oid = new DerObjectIdentifier(algorithmName);
                 if (!MLKemParameters.ByOid.TryGetValue(oid, out parameters))
@@ -115,7 +114,7 @@ namespace Rebex.Security.Cryptography
 
             var algorithm = new MLKemAlgorithm(parameters.Oid);
 
-            Func<object, MLKem> ToMLKem = obj => (obj as MLKem) ?? throw new NotSupportedException("Unsupported object type.");
+            static MLKem ToMLKem(object obj) => (obj as MLKem) ?? throw new NotSupportedException("Unsupported object type.");
 
             return (Func<string, object>)(methodName =>
             {
@@ -148,12 +147,16 @@ namespace Rebex.Security.Cryptography
         public void Dispose()
         {
             _disposed = true;
-            Arrays.Clear(_privateKey.m_s);
-            Arrays.Clear(_privateKey.m_hpk);
-            Arrays.Clear(_privateKey.m_nonce);
-            Arrays.Clear(_privateKey.m_t);
-            Arrays.Clear(_privateKey.m_rho);
-            Arrays.Clear(_privateKey.m_seed);
+            var privateKey = _privateKey;
+            if (privateKey != null)
+            {
+                Arrays.Clear(privateKey.m_s);
+                Arrays.Clear(privateKey.m_hpk);
+                Arrays.Clear(privateKey.m_nonce);
+                Arrays.Clear(privateKey.m_t);
+                Arrays.Clear(privateKey.m_rho);
+                Arrays.Clear(privateKey.m_seed);
+            }
         }
     }
 }

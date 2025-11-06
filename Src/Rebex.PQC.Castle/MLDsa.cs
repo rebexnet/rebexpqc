@@ -113,8 +113,7 @@ namespace Rebex.Security.Cryptography
 
         public static object Create(string algorithmName)
         {
-            MLDsaParameters parameters;
-            if (!MLDsaParameters.ByName.TryGetValue(algorithmName, out parameters))
+            if (!MLDsaParameters.ByName.TryGetValue(algorithmName, out MLDsaParameters parameters))
             {
                 var oid = new DerObjectIdentifier(algorithmName);
                 if (!MLDsaParameters.ByOid.TryGetValue(oid, out parameters))
@@ -125,7 +124,7 @@ namespace Rebex.Security.Cryptography
 
             var algorithm = new MLDsaAlgorithm(parameters.Oid);
 
-            Func<object, MLDsa> ToMLDsa = obj => (obj as MLDsa) ?? throw new NotSupportedException("Unsupported object type.");
+            static MLDsa ToMLDsa(object obj) => (obj as MLDsa) ?? throw new NotSupportedException("Unsupported object type.");
 
             return (Func<string, object>)(methodName =>
             {
@@ -156,16 +155,17 @@ namespace Rebex.Security.Cryptography
         public void Dispose()
         {
             _disposed = true;
-            if (_privateKey != null)
+            var privateKey = _privateKey;
+            if (privateKey != null)
             {
-                Arrays.Clear(_privateKey.m_rho);
-                Arrays.Clear(_privateKey.m_k);
-                Arrays.Clear(_privateKey.m_tr);
-                Arrays.Clear(_privateKey.m_s1);
-                Arrays.Clear(_privateKey.m_s2);
-                Arrays.Clear(_privateKey.m_t0);
-                Arrays.Clear(_privateKey.m_t1);
-                Arrays.Clear(_privateKey.m_seed);
+                Arrays.Clear(privateKey.m_rho);
+                Arrays.Clear(privateKey.m_k);
+                Arrays.Clear(privateKey.m_tr);
+                Arrays.Clear(privateKey.m_s1);
+                Arrays.Clear(privateKey.m_s2);
+                Arrays.Clear(privateKey.m_t0);
+                Arrays.Clear(privateKey.m_t1);
+                Arrays.Clear(privateKey.m_seed);
             }
         }
     }
