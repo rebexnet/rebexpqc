@@ -3,7 +3,7 @@ Microsoft Visual Studio Solution File, Format Version 12.00
 # Visual Studio Version 17
 VisualStudioVersion = 17.14.36202.13 d17.14
 MinimumVisualStudioVersion = 10.0.40219.1
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Rebex.PQC.ML", "Rebex.PQC.ML\Rebex.PQC.ML.csproj", "{7E4978D1-CE76-B577-249D-C9E78C4FF90C}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Rebex.PQC.Castle", "Rebex.PQC.Castle\Rebex.PQC.Castle.csproj", "{7E4978D1-CE76-B577-249D-C9E78C4FF90C}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution

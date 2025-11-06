@@ -7,7 +7,7 @@
     <Copyright>See LICENSE.md</Copyright>
     <CheckNotRecommendedTargetFramework>false</CheckNotRecommendedTargetFramework>
     <NoWarn>CS1591</NoWarn>
-    <PackageId>Rebex.PQC.ML</PackageId>
+    <PackageId>Rebex.PQC.Castle</PackageId>
     <Description>Managed implementation of ML-KEM key exchange and ML-DSA signature algorithms with a simple API.</Description>
     <Authors>Legion of the Bouncy Castle Inc. and REBEX ČR s.r.o.</Authors>
     <PackageLicenseExpression>MIT</PackageLicenseExpression>
@@ -16,7 +16,7 @@
     <PackageProjectUrl>https://www.rebex.net/kb/simple-elliptic-curve-libraries/</PackageProjectUrl>
     <PackageReadmeFile>README.md</PackageReadmeFile>
     <RepositoryType>git</RepositoryType>
-    <RepositoryUrl>https://github.com/rebexnet/elliptic</RepositoryUrl>
+    <RepositoryUrl>https://github.com/rebexnet/pqc</RepositoryUrl>
   </PropertyGroup>
   <PropertyGroup Condition="'$(Configuration)' == 'Release'">
     <DebugType>none</DebugType>
