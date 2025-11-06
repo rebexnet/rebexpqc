@@ -121,6 +121,16 @@ namespace Org.BouncyCastle.Crypto.Signers
 
     internal static class Array
     {
+        internal static void Copy(System.Array sourceArray, System.Array destinationArray, int length)
+        {
+            System.Array.Copy(sourceArray, destinationArray, length);
+        }
+
+        internal static void Copy(System.Array sourceArray, int sourceIndex, System.Array destinationArray, int destinationIndex, int length)
+        {
+            System.Array.Copy(sourceArray, sourceIndex, destinationArray, destinationIndex, length);
+        }
+
         internal static T[] Empty<T>()
         {
             return new T[0];
