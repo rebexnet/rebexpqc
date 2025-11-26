@@ -8,6 +8,9 @@ using Org.BouncyCastle.Utilities;
 
 namespace Rebex.Security.Cryptography
 {
+    /// <summary>
+    /// Module-Lattice-Based Digital Signature Algorithm (ML-DSA).
+    /// </summary>
     public class MLDsa : IDisposable
     {
         private readonly MLDsaPublicKeyParameters _publicKey;
@@ -28,6 +31,12 @@ namespace Rebex.Security.Cryptography
                 throw new ObjectDisposedException(nameof(MLDsa));
         }
 
+        private void CheckPrivateKey()
+        {
+            if (_privateKey == null)
+                throw new InvalidOperationException("Private key not available.");
+        }
+
         private static MLDsaParameters GetParameters(MLDsaAlgorithm algorithm)
         {
             if (algorithm == null)
@@ -39,6 +48,9 @@ namespace Rebex.Security.Cryptography
             return parameters;
         }
 
+        /// <summary>
+        /// Generates new private/public key pair for the specified algorithm.
+        /// </summary>
         public static MLDsa GenerateKey(MLDsaAlgorithm algorithm)
         {
             var parameters = GetParameters(algorithm);
@@ -50,22 +62,31 @@ namespace Rebex.Security.Cryptography
             return new MLDsa((MLDsaPublicKeyParameters)keyPair.Public, (MLDsaPrivateKeyParameters)keyPair.Private, parameters);
         }
 
-        public static MLDsa ImportPrivateSeed(MLDsaAlgorithm algorithm, byte[] source)
+        /// <summary>
+        /// Initializes the algorithm from a private key seed.
+        /// </summary>
+        public static MLDsa ImportPrivateSeed(MLDsaAlgorithm algorithm, byte[] privateKeySeed)
         {
             var parameters = GetParameters(algorithm);
 
-            var privateKey = MLDsaPrivateKeyParameters.FromSeed(parameters, source);
+            var privateKey = MLDsaPrivateKeyParameters.FromSeed(parameters, privateKeySeed);
             return new MLDsa(privateKey.GetPublicKey(), privateKey, parameters);
         }
 
-        public static MLDsa ImportPublicKey(MLDsaAlgorithm algorithm, byte[] source)
+        /// <summary>
+        /// Initializes the algorithm from a public key.
+        /// </summary>
+        public static MLDsa ImportPublicKey(MLDsaAlgorithm algorithm, byte[] publicKey)
         {
             var parameters = GetParameters(algorithm);
 
-            var publicKey = MLDsaPublicKeyParameters.FromEncoding(parameters, source);
-            return new MLDsa(publicKey, null, parameters);
+            var publicKeyParams = MLDsaPublicKeyParameters.FromEncoding(parameters, publicKey);
+            return new MLDsa(publicKeyParams, null, parameters);
         }
 
+        /// <summary>
+        /// Returns public key.
+        /// </summary>
         public byte[] ExportPublicKey()
         {
             CheckDisposed();
@@ -74,6 +95,9 @@ namespace Rebex.Security.Cryptography
             return rawPublicKey;
         }
 
+        /// <summary>
+        /// Verifies that the given signature matches the supplied message.
+        /// </summary>
         public bool VerifyMessage(byte[] message, byte[] signature)
         {
             if (message == null)
@@ -94,12 +118,16 @@ namespace Rebex.Security.Cryptography
             return result;
         }
 
+        /// <summary>
+        /// Signs the supplied message (requires private key).
+        /// </summary>
         public byte[] SignMessage(byte[] message)
         {
             if (message == null)
                 throw new ArgumentNullException(nameof(message));
 
             CheckDisposed();
+            CheckPrivateKey();
 
             var signer = new MLDsaSigner(_parameters, true);
             signer.Init(true, _privateKey);
@@ -111,18 +139,22 @@ namespace Rebex.Security.Cryptography
             return signature;
         }
 
-        public static object Create(string algorithmName)
+        /// <summary>
+        /// Gets the algorithm factory method (intended for plugins).
+        /// </summary>
+        /// <param name="algorithm">Algorithm name or OID.</param>
+        public static object Create(string algorithm)
         {
-            if (!MLDsaParameters.ByName.TryGetValue(algorithmName, out MLDsaParameters parameters))
+            if (!MLDsaParameters.ByName.TryGetValue(algorithm, out MLDsaParameters parameters))
             {
-                var oid = new DerObjectIdentifier(algorithmName);
+                var oid = new DerObjectIdentifier(algorithm);
                 if (!MLDsaParameters.ByOid.TryGetValue(oid, out parameters))
                 {
                     return null;
                 }
             }
 
-            var algorithm = new MLDsaAlgorithm(parameters.Oid);
+            var alg = new MLDsaAlgorithm(parameters.Oid);
 
             static MLDsa ToMLDsa(object obj) => (obj as MLDsa) ?? throw new NotSupportedException("Unsupported object type.");
 
@@ -133,11 +165,11 @@ namespace Rebex.Security.Cryptography
                     case null:
                         return typeof(MLDsa);
                     case "GenerateKey":
-                        return (Func<object>)(() => GenerateKey(algorithm));
+                        return (Func<object>)(() => GenerateKey(alg));
                     case "ImportPrivateSeed":
-                        return (Func<byte[], object>)(source => ImportPrivateSeed(algorithm, source));
+                        return (Func<byte[], object>)(source => ImportPrivateSeed(alg, source));
                     case "ImportPublicKey":
-                        return (Func<byte[], object>)(source => ImportPublicKey(algorithm, source));
+                        return (Func<byte[], object>)(source => ImportPublicKey(alg, source));
                     case "ExportPublicKey":
                         return (Func<object, byte[]>)(obj => ToMLDsa(obj).ExportPublicKey());
                     case "SignMessage":
@@ -152,6 +184,9 @@ namespace Rebex.Security.Cryptography
             });
         }
 
+        /// <summary>
+        /// Disposes the object and clears any stored private key material.
+        /// </summary>
         public void Dispose()
         {
             _disposed = true;

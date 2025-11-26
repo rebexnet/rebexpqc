@@ -8,6 +8,9 @@ using Org.BouncyCastle.Utilities;
 
 namespace Rebex.Security.Cryptography
 {
+    /// <summary>
+    /// Module-Lattice-Based Key-Encapsulation Mechanism (ML-KEM).
+    /// </summary>
     public class MLKem : IDisposable
     {
         private readonly MLKemPublicKeyParameters _publicKey;
@@ -28,6 +31,12 @@ namespace Rebex.Security.Cryptography
                 throw new ObjectDisposedException(nameof(MLKem));
         }
 
+        private void CheckPrivateKey()
+        {
+            if (_privateKey == null)
+                throw new InvalidOperationException("Private key not available.");
+        }
+
         private static MLKemParameters GetParameters(MLKemAlgorithm algorithm)
         {
             if (algorithm == null)
@@ -39,6 +48,9 @@ namespace Rebex.Security.Cryptography
             return parameters;
         }
 
+        /// <summary>
+        /// Generates new private/public key pair for the specified algorithm.
+        /// </summary>
         public static MLKem GenerateKey(MLKemAlgorithm algorithm)
         {
             var parameters = GetParameters(algorithm);
@@ -50,14 +62,20 @@ namespace Rebex.Security.Cryptography
             return new MLKem((MLKemPublicKeyParameters)keyPair.Public, (MLKemPrivateKeyParameters)keyPair.Private, parameters);
         }
 
-        public static MLKem ImportEncapsulationKey(MLKemAlgorithm algorithm, byte[] source)
+        /// <summary>
+        /// Initializes the algorithm from a public key.
+        /// </summary>
+        public static MLKem ImportEncapsulationKey(MLKemAlgorithm algorithm, byte[] publicKey)
         {
             var parameters = GetParameters(algorithm);
 
-            var publicKey = MLKemPublicKeyParameters.FromEncoding(parameters, source);
-            return new MLKem(publicKey, null, parameters);
+            var publicKeyParams = MLKemPublicKeyParameters.FromEncoding(parameters, publicKey);
+            return new MLKem(publicKeyParams, null, parameters);
         }
 
+        /// <summary>
+        /// Returns public key.
+        /// </summary>
         public byte[] ExportPublicKey()
         {
             CheckDisposed();
@@ -74,6 +92,11 @@ namespace Rebex.Security.Cryptography
         }
         */
 
+        /// <summary>
+        /// Generates a shared secret (using public key).
+        /// </summary>
+        /// <param name="ciphertext">Shared secret in ciphertext.</param>
+        /// <param name="sharedSecret">Shared secret in plaintext.</param>
         public void Encapsulate(out byte[] ciphertext, out byte[] sharedSecret)
         {
             CheckDisposed();
@@ -86,12 +109,16 @@ namespace Rebex.Security.Cryptography
             encapsulator.Encapsulate(ciphertext, 0, ciphertext.Length, sharedSecret, 0, sharedSecret.Length);
         }
 
+        /// <summary>
+        /// Decapsulates a shared secret from the given ciphertext (requires private key).
+        /// </summary>
         public byte[] Decapsulate(byte[] ciphertext)
         {
             if (ciphertext == null)
                 throw new ArgumentNullException(nameof(ciphertext));
 
             CheckDisposed();
+            CheckPrivateKey();
 
             var decapsulator = new MLKemDecapsulator(_parameters);
             decapsulator.Init(_privateKey);
@@ -101,18 +128,22 @@ namespace Rebex.Security.Cryptography
             return sharedSecret;
         }
 
-        public static object Create(string algorithmName)
+        /// <summary>
+        /// Gets the algorithm factory method (intended for plugins).
+        /// </summary>
+        /// <param name="algorithm">Algorithm name or OID.</param>
+        public static object Create(string algorithm)
         {
-            if (!MLKemParameters.ByName.TryGetValue(algorithmName, out MLKemParameters parameters))
+            if (!MLKemParameters.ByName.TryGetValue(algorithm, out MLKemParameters parameters))
             {
-                var oid = new DerObjectIdentifier(algorithmName);
+                var oid = new DerObjectIdentifier(algorithm);
                 if (!MLKemParameters.ByOid.TryGetValue(oid, out parameters))
                 {
                     return null;
                 }
             }
 
-            var algorithm = new MLKemAlgorithm(parameters.Oid);
+            var alg = new MLKemAlgorithm(parameters.Oid);
 
             static MLKem ToMLKem(object obj) => (obj as MLKem) ?? throw new NotSupportedException("Unsupported object type.");
 
@@ -123,9 +154,9 @@ namespace Rebex.Security.Cryptography
                     case null:
                         return typeof(MLKem);
                     case "GenerateKey":
-                        return (Func<object>)(() => GenerateKey(algorithm));
+                        return (Func<object>)(() => GenerateKey(alg));
                     case "ImportEncapsulationKey":
-                        return (Func<byte[], object>)(source => ImportEncapsulationKey(algorithm, source));
+                        return (Func<byte[], object>)(source => ImportEncapsulationKey(alg, source));
                     case "ExportPublicKey":
                         return (Func<object, byte[]>)(obj => ToMLKem(obj).ExportPublicKey());
                     case "Decapsulate":
@@ -144,6 +175,9 @@ namespace Rebex.Security.Cryptography
             });
         }
 
+        /// <summary>
+        /// Disposes the object and clears any stored private key material.
+        /// </summary>
         public void Dispose()
         {
             _disposed = true;
