@@ -162,11 +162,19 @@ namespace Rebex.Security.Cryptography
                     case "Decapsulate":
                         return (Func<object, byte[], byte[]>)((obj, ciphertext) => ToMLKem(obj).Decapsulate(ciphertext));
                     case "Encapsulate":
+#if NET35
                         return (Func<object, byte[][]>)(obj =>
                         {
                             ToMLKem(obj).Encapsulate(out var ciphertext, out var sharedSecret);
                             return new byte[][] { ciphertext, sharedSecret };
                         });
+#else
+                        return (Func<object, Tuple<byte[], byte[]>>)(obj =>
+                        {
+                            ToMLKem(obj).Encapsulate(out var ciphertext, out var sharedSecret);
+                            return new Tuple<byte[], byte[]>(ciphertext, sharedSecret);
+                        });
+#endif
                     case "Dispose":
                         return (Action<object>)(obj => ToMLKem(obj).Dispose());
                     default:
