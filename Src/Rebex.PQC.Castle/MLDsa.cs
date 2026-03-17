@@ -69,8 +69,19 @@ namespace Rebex.Security.Cryptography
         {
             var parameters = GetParameters(algorithm);
 
-            var privateKey = MLDsaPrivateKeyParameters.FromSeed(parameters, privateKeySeed);
-            return new MLDsa(privateKey.GetPublicKey(), privateKey, parameters);
+            var privateKeyParams = MLDsaPrivateKeyParameters.FromSeed(parameters, privateKeySeed);
+            return new MLDsa(privateKeyParams.GetPublicKey(), privateKeyParams, parameters);
+        }
+
+        /// <summary>
+        /// Initializes the algorithm from a private key (without seed).
+        /// </summary>
+        public static MLDsa ImportPrivateKey(MLDsaAlgorithm algorithm, byte[] privateKey)
+        {
+            var parameters = GetParameters(algorithm);
+
+            var privateKeyParams = MLDsaPrivateKeyParameters.FromEncoding(parameters, privateKey);
+            return new MLDsa(privateKeyParams.GetPublicKey(), privateKeyParams, parameters);
         }
 
         /// <summary>
@@ -91,8 +102,32 @@ namespace Rebex.Security.Cryptography
         {
             CheckDisposed();
 
-            byte[] rawPublicKey = _publicKey.GetEncoded();
-            return rawPublicKey;
+            return _publicKey.GetEncoded();
+        }
+
+        /// <summary>
+        /// Returns private key (without seed).
+        /// </summary>
+        public byte[] ExportPrivateKey()
+        {
+            CheckDisposed();
+            CheckPrivateKey();
+
+            return _privateKey.GetEncoded();
+        }
+
+        /// <summary>
+        /// Returns private key seed.
+        /// </summary>
+        public byte[] ExportPrivateSeed()
+        {
+            CheckDisposed();
+            CheckPrivateKey();
+
+            if (_privateKey.Seed == null)
+                throw new InvalidOperationException("Private key seed not available.");
+
+            return _privateKey.GetSeed();
         }
 
         /// <summary>
@@ -168,10 +203,16 @@ namespace Rebex.Security.Cryptography
                         return (Func<object>)(() => GenerateKey(alg));
                     case "ImportPrivateSeed":
                         return (Func<byte[], object>)(source => ImportPrivateSeed(alg, source));
+                    case "ImportPrivateKey":
+                        return (Func<byte[], object>)(source => ImportPrivateKey(alg, source));
                     case "ImportPublicKey":
                         return (Func<byte[], object>)(source => ImportPublicKey(alg, source));
                     case "ExportPublicKey":
                         return (Func<object, byte[]>)(obj => ToMLDsa(obj).ExportPublicKey());
+                    case "ExportPrivateKey":
+                        return (Func<object, byte[]>)(obj => ToMLDsa(obj).ExportPrivateKey());
+                    case "ExportPrivateSeed":
+                        return (Func<object, byte[]>)(obj => ToMLDsa(obj).ExportPrivateSeed());
                     case "SignMessage":
                         return (Func<object, byte[], byte[]>)((obj, message) => ToMLDsa(obj).SignMessage(message));
                     case "VerifyMessage":

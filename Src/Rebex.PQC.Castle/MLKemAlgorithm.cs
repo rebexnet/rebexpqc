@@ -60,5 +60,11 @@ namespace Rebex.Security.Cryptography
         {
             return _id.GetHashCode();
         }
+
+        /// <inheritdoc/>
+        public override string ToString()
+        {
+            return _id.Oid;
+        }
     }
 }
