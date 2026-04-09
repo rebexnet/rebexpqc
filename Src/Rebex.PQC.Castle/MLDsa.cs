@@ -1,5 +1,6 @@
 ﻿using System;
 using Org.BouncyCastle.Asn1;
+using Org.BouncyCastle.Crypto;
 using Org.BouncyCastle.Crypto.Generators;
 using Org.BouncyCastle.Crypto.Parameters;
 using Org.BouncyCastle.Crypto.Signers;
@@ -133,7 +134,10 @@ namespace Rebex.Security.Cryptography
         /// <summary>
         /// Verifies that the given signature matches the supplied message.
         /// </summary>
-        public bool VerifyMessage(byte[] message, byte[] signature)
+        /// <param name="message">Message to be verified.</param>
+        /// <param name="signature">Signature to be verified.</param>
+        /// <param name="context">An optional context used when signing. Max 255 bytes allowed.</param>
+        public bool VerifyMessage(byte[] message, byte[] signature, byte[] context = null)
         {
             if (message == null)
                 throw new ArgumentNullException(nameof(message));
@@ -141,10 +145,17 @@ namespace Rebex.Security.Cryptography
             if (signature == null)
                 throw new ArgumentNullException(nameof(signature));
 
+            if (context != null && context.Length > 255)
+                throw new ArgumentOutOfRangeException("context", "Context too long.");
+
             CheckDisposed();
 
+            var cipherParameters = context != null && context.Length > 0
+                ? new ParametersWithContext(_publicKey, context)
+                : (ICipherParameters)_publicKey;
+
             var signer = new MLDsaSigner(_parameters, true);
-            signer.Init(false, _publicKey);
+            signer.Init(false, cipherParameters);
             signer.BlockUpdate(message, 0, message.Length);
 
             bool result = signer.VerifySignature(signature);
@@ -156,16 +167,25 @@ namespace Rebex.Security.Cryptography
         /// <summary>
         /// Signs the supplied message (requires private key).
         /// </summary>
-        public byte[] SignMessage(byte[] message)
+        /// <param name="message">Message to be signed.</param>
+        /// <param name="context">An optional context to bind the signature to. Max 255 bytes allowed.</param>
+        public byte[] SignMessage(byte[] message, byte[] context = null)
         {
             if (message == null)
                 throw new ArgumentNullException(nameof(message));
 
+            if (context != null && context.Length > 255)
+                throw new ArgumentOutOfRangeException("context", "Context too long.");
+
             CheckDisposed();
             CheckPrivateKey();
 
+            var cipherParameters = context != null && context.Length > 0
+                ? new ParametersWithContext(_privateKey, context)
+                : (ICipherParameters)_privateKey;
+
             var signer = new MLDsaSigner(_parameters, true);
-            signer.Init(true, _privateKey);
+            signer.Init(true, cipherParameters);
             signer.BlockUpdate(message, 0, message.Length);
 
             byte[] signature = signer.GenerateSignature();
@@ -214,9 +234,9 @@ namespace Rebex.Security.Cryptography
                     case "ExportPrivateSeed":
                         return (Func<object, byte[]>)(obj => ToMLDsa(obj).ExportPrivateSeed());
                     case "SignMessage":
-                        return (Func<object, byte[], byte[]>)((obj, message) => ToMLDsa(obj).SignMessage(message));
+                        return (Func<object, byte[], byte[], byte[]>)((obj, message, context) => ToMLDsa(obj).SignMessage(message, context));
                     case "VerifyMessage":
-                        return (Func<object, byte[], byte[], bool>)((obj, message, signature) => ToMLDsa(obj).VerifyMessage(message, signature));
+                        return (Func<object, byte[], byte[], byte[], bool>)((obj, message, signature, context) => ToMLDsa(obj).VerifyMessage(message, signature, context));
                     case "Dispose":
                         return (Action<object>)(obj => ToMLDsa(obj).Dispose());
                     default:
