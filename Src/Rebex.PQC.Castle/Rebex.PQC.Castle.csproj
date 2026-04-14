@@ -76,15 +76,20 @@
     <Compile Include="..\..\external\bc-csharp\crypto\src\math\raw\Nat.cs" Link="Shared\Nat.cs" />
     <Compile Include="..\..\external\bc-csharp\crypto\src\math\raw\Nat256.cs" Link="Shared\Nat256.cs" />
     <Compile Include="..\..\external\bc-csharp\crypto\src\math\raw\Nat512.cs" Link="Shared\Nat512.cs" />
-    <Compile Include="..\..\external\bc-csharp\crypto\src\crypto\signers\mldsa\MLDsaEngine.cs" Link="MLDsa\MLDsaEngine.cs" />
-    <Compile Include="..\..\external\bc-csharp\crypto\src\crypto\signers\mldsa\Ntt.cs" Link="MLDsa\Ntt.cs" />
-    <Compile Include="..\..\external\bc-csharp\crypto\src\crypto\signers\mldsa\Packing.cs" Link="MLDsa\Packing.cs" />
-    <Compile Include="..\..\external\bc-csharp\crypto\src\crypto\signers\mldsa\Poly.cs" Link="MLDsa\Poly.cs" />
-    <Compile Include="..\..\external\bc-csharp\crypto\src\crypto\signers\mldsa\PolyVec.cs" Link="MLDsa\PolyVec.cs" />
-    <Compile Include="..\..\external\bc-csharp\crypto\src\crypto\signers\mldsa\PolyVecMatrix.cs" Link="MLDsa\PolyVecMatrix.cs" />
-    <Compile Include="..\..\external\bc-csharp\crypto\src\crypto\signers\mldsa\Reduce.cs" Link="MLDsa\Reduce.cs" />
-    <Compile Include="..\..\external\bc-csharp\crypto\src\crypto\signers\mldsa\Rounding.cs" Link="MLDsa\Rounding.cs" />
-    <Compile Include="..\..\external\bc-csharp\crypto\src\crypto\signers\mldsa\Symmetric.cs" Link="MLDsa\Symmetric.cs" />
+    <Compile Include="..\..\external\bc-csharp\crypto\src\pqc\crypto\crystals\dilithium\DilithiumSigner.cs" Link="MLDsa\DilithiumSigner.cs" />
+    <Compile Include="..\..\external\bc-csharp\crypto\src\pqc\crypto\crystals\dilithium\DilithiumEngine.cs" Link="MLDsa\DilithiumEngine.cs" />
+    <Compile Include="..\..\external\bc-csharp\crypto\src\pqc\crypto\crystals\dilithium\DilithiumParameters.cs" Link="MLDsa\DilithiumParameters.cs" />
+    <Compile Include="..\..\external\bc-csharp\crypto\src\pqc\crypto\crystals\dilithium\DilithiumKeyParameters.cs" Link="MLDsa\DilithiumKeyParameters.cs" />
+    <Compile Include="..\..\external\bc-csharp\crypto\src\pqc\crypto\crystals\dilithium\DilithiumPrivateKeyParameters.cs" Link="MLDsa\DilithiumPrivateKeyParameters.cs" />
+    <Compile Include="..\..\external\bc-csharp\crypto\src\pqc\crypto\crystals\dilithium\DilithiumPublicKeyParameters.cs" Link="MLDsa\DilithiumPublicKeyParameters.cs" />
+    <Compile Include="..\..\external\bc-csharp\crypto\src\pqc\crypto\crystals\dilithium\Ntt.cs" Link="MLDsa\Ntt.cs" />
+    <Compile Include="..\..\external\bc-csharp\crypto\src\pqc\crypto\crystals\dilithium\Packing.cs" Link="MLDsa\Packing.cs" />
+    <Compile Include="..\..\external\bc-csharp\crypto\src\pqc\crypto\crystals\dilithium\Poly.cs" Link="MLDsa\Poly.cs" />
+    <Compile Include="..\..\external\bc-csharp\crypto\src\pqc\crypto\crystals\dilithium\PolyVec.cs" Link="MLDsa\PolyVec.cs" />
+    <Compile Include="..\..\external\bc-csharp\crypto\src\pqc\crypto\crystals\dilithium\PolyVecMatrix.cs" Link="MLDsa\PolyVecMatrix.cs" />
+    <Compile Include="..\..\external\bc-csharp\crypto\src\pqc\crypto\crystals\dilithium\Reduce.cs" Link="MLDsa\Reduce.cs" />
+    <Compile Include="..\..\external\bc-csharp\crypto\src\pqc\crypto\crystals\dilithium\Rounding.cs" Link="MLDsa\Rounding.cs" />
+    <Compile Include="..\..\external\bc-csharp\crypto\src\pqc\crypto\crystals\dilithium\Symmetric.cs" Link="MLDsa\Symmetric.cs" />
     <Compile Include="..\..\external\bc-csharp\crypto\src\runtime\intrinsics\x86\Avx2.cs" Link="Shared\Avx2.cs" />
     <Compile Include="..\..\external\bc-csharp\crypto\src\runtime\intrinsics\x86\Sse2.cs" Link="Shared\Sse2.cs" />
     <Compile Include="..\..\external\bc-csharp\crypto\src\runtime\intrinsics\Vector.cs" Link="Shared\Vector.cs" />

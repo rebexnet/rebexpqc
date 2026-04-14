@@ -22,6 +22,10 @@ namespace Org.BouncyCastle.Crypto
     {
     }
 
+    public interface IMessageSigner
+    {
+    }
+
     public interface IDigest
     {
 #if NETCOREAPP2_1_OR_GREATER || NETSTANDARD2_1_OR_GREATER
