@@ -22,10 +22,6 @@ namespace Org.BouncyCastle.Crypto
     {
     }
 
-    public interface IMessageSigner
-    {
-    }
-
     public interface IDigest
     {
 #if NETCOREAPP2_1_OR_GREATER || NETSTANDARD2_1_OR_GREATER
@@ -35,11 +31,17 @@ namespace Org.BouncyCastle.Crypto
         void BlockUpdate(byte[] input, int inOff, int len);
         int DoFinal(byte[] output, int outOff);
 #endif
+        void Update(byte input);
     }
 
     public interface IXof
         : IDigest
     {
+#if NETCOREAPP2_1_OR_GREATER || NETSTANDARD2_1_OR_GREATER
+        int OutputFinal(Span<byte> output);
+#else
+        int OutputFinal(byte[] output, int outOff, int outLen);
+#endif
     }
 
     public class DataLengthException : Exception
@@ -319,6 +321,19 @@ namespace Org.BouncyCastle.Asn1.Nist
         public static readonly DerObjectIdentifier IdSha512 = new DerObjectIdentifier("2.16.840.1.101.3.4.2.3");
     }
 }
+
+#if NET35 || NET40
+namespace Org.BouncyCastle.Utilities
+{
+    internal static class ArrayExtensions
+    {
+        extension(Array)
+        {
+            public static T[] Empty<T>() => [];
+        }
+    }
+}
+#endif
 
 namespace Org.BouncyCastle.Utilities.Collections
 {

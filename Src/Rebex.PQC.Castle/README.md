@@ -6,7 +6,7 @@ See [Rebex PQC plugins](https://www.rebex.net/kb/pqc-plugins/) for usage instruc
 
 Supported platforms:
 
-- .NET 6/8/10
+- .NET 11,10,9,8,7,6,5
 - .NET Framework 4.0-4.8.1
 - .NET Framework 3.5 SP1
 - .NET Core 3.1 (via .NET Standard 2.0)

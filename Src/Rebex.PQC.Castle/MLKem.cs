@@ -192,12 +192,7 @@ namespace Rebex.Security.Cryptography
             var privateKey = _privateKey;
             if (privateKey != null)
             {
-                Arrays.Clear(privateKey.m_s);
-                Arrays.Clear(privateKey.m_hpk);
-                Arrays.Clear(privateKey.m_nonce);
-                Arrays.Clear(privateKey.m_t);
-                Arrays.Clear(privateKey.m_rho);
-                Arrays.Clear(privateKey.m_seed);
+                Arrays.Clear(privateKey.Seed);
             }
         }
     }
